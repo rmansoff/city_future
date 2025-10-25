@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Місто майбутнього</title>
+    <style>
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #ff00ff;
+            --dark-bg: #0a0a0a;
+            --light-text: #ffffff;
+            --dark-text: #0a0a0a;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            font-size: 16px;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background-color: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--primary-color);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0 0.5rem;
+        }
+
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+            transition: var(--transition);
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px var(--primary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 1rem;
+            background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%230a0a0a"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%2300f3ff" stroke-width="0.5"/></svg>');
+            background-size: cover;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 15px var(--primary-color);
+            animation: glow 2s infinite alternate;
+            padding: 0 0.5rem;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+            }
+            to {
+                text-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color), 0 0 40px var(--primary-color);
+            }
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 100%;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+            padding: 0 1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            box-shadow: 0 0 10px var(--primary-color);
+            font-size: 0.9rem;
+        }
+
+        .cta-button:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 1rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .section-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .section-text {
+            flex: 1;
+            min-width: 100%;
+        }
+
+        .section-image {
+            flex: 1;
+            min-width: 100%;
+            height: 250px;
+            background-color: rgba(0, 243, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .section-image img {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 8px;
+        }
+
+        /* Transport Section */
+        .transport .section-content {
+            flex-direction: row-reverse;
+        }
+
+        /* Gallery */
+        .gallery {
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 200px;
+            border: 1px solid var(--primary-color);
+            box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px var(--primary-color);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-color: rgba(10, 10, 10, 0.8);
+            padding: 0.8rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Interactive Section */
+        .interactive {
+            text-align: center;
+        }
+
+        .theme-selector {
+            margin: 1.5rem 0;
+        }
+
+        .theme-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn {
+            padding: 0.7rem 1.2rem;
+            background-color: transparent;
+            color: var(--light-text);
+            border: 2px solid var(--primary-color);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .theme-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+        }
+
+        .theme-btn.active {
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+        }
+
+        .quiz-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--primary-color);
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .quiz-question {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .quiz-option {
+            padding: 0.8rem;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-align: left;
+        }
+
+        .quiz-option:hover {
+            background-color: rgba(0, 243, 255, 0.2);
+        }
+
+        .quiz-option.selected {
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+        }
+
+        .quiz-result {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            background-color: rgba(0, 243, 255, 0.1);
+            border-radius: 5px;
+            display: none;
+        }
+
+        /* AI Usage Section */
+        .ai-usage {
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border: 1px solid var(--primary-color);
+        }
+
+        .ai-usage h3 {
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .ai-usage p {
+            margin-bottom: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(10, 10, 10, 0.9);
+            padding: 1.5rem;
+            text-align: center;
+            border-top: 1px solid var(--primary-color);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 1.2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--light-text);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .copyright {
+            margin-top: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.85rem;
+        }
+
+        /* Scroll to top button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.5rem;
+            width: 45px;
+            height: 45px;
+            background-color: var(--primary-color);
+            color: var(--dark-text);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.3rem;
+            box-shadow: 0 0 10px var(--primary-color);
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 15px var(--primary-color);
+        }
+
+        /* Mobile Navigation */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: rgba(10, 10, 10, 0.95);
+                flex-direction: column;
+                padding: 1rem 0;
+                border-top: 1px solid var(--primary-color);
+            }
+            
+            nav ul.active {
+                display: flex;
+            }
+            
+            nav li {
+                margin: 0.5rem 0;
+                width: 100%;
+                text-align: center;
+            }
+            
+            nav a {
+                display: block;
+                padding: 0.8rem 1rem;
+                font-size: 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            section h2 {
+                font-size: 1.7rem;
+            }
+            
+            .section-content {
+                flex-direction: column;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .theme-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .theme-btn {
+                width: 80%;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 1.7rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            section {
+                padding: 2rem 1rem;
+            }
+            
+            section h2 {
+                font-size: 1.5rem;
+            }
+            
+            .section-image {
+                height: 200px;
+            }
+            
+            .gallery-item {
+                height: 180px;
+            }
+            
+            .quiz-container {
+                padding: 1rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">Майбутнє</div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav>
+                <ul id="navMenu">
+                    <li><a href="#hero">Головна</a></li>
+                    <li><a href="#transport">Транспорт</a></li>
+                    <li><a href="#architecture">Архітектура</a></li>
+                    <li><a href="#ecology">Екологія</a></li>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#interactive">Інтерактив</a></li>
+                    <li><a href="#ai-usage">ШІ у проєкті</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <h1>Місто майбутнього</h1>
+        <p>Технології, екологія та інновації у гармонії з природою</p>
+        <a href="#transport" class="cta-button">Дізнатися більше</a>
+    </section>
+
+    <!-- Transport Section -->
+    <section id="transport" class="transport">
+        <h2>Транспорт майбутнього</h2>
+        <div class="section-content">
+            <div class="section-text">
+                <p>У місті майбутнього транспорт буде повністю екологічним та автономним. Електромобілі, гіперлупи та літаючі таксі стануть повсякденністю.</p>
+                <p>Система громадського транспорту буде інтегрована з інтелектуальними мережами, що дозволить оптимізувати маршрути та зменшити час у дорозі.</p>
+                <p>В Україні вже тестують перші електробуси у великих містах, а до 2030 року планують перевести 50% громадського транспорту на електричну тягу.</p>
+            </div>
+            <div class="section-image">
+                <!-- Placeholder for transport image -->
+                <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="80" width="160" height="60" rx="10" fill="#00f3ff" opacity="0.7"/>
+                    <rect x="40" y="50" width="40" height="30" rx="5" fill="#00f3ff" opacity="0.9"/>
+                    <rect x="120" y="50" width="40" height="30" rx="5" fill="#00f3ff" opacity="0.9"/>
+                    <circle cx="60" cy="140" r="15" fill="#333"/>
+                    <circle cx="140" cy="140" r="15" fill="#333"/>
+                    <circle cx="60" cy="140" r="8" fill="#00f3ff"/>
+                    <circle cx="140" cy="140" r="8" fill="#00f3ff"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture">
+        <h2>Архітектура майбутнього</h2>
+        <div class="section-content">
+            <div class="section-text">
+                <p>Будівлі майбутнього будуть "розумними" та енергоефективними. Вони адаптуються до погодних умов та потреб мешканців.</p>
+                <p>Вертикальні сади, сонячні панелі та системи збору дощової води стануть стандартом у будівництві.</p>
+                <p>У Києві вже з'явилися перші "зелені" будівлі з вертикальними садами, що покращують якість повітря та зменшують теплове забруднення.</p>
+            </div>
+            <div class="section-image">
+                <!-- Placeholder for architecture image -->
+                <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="50" y="80" width="100" height="120" fill="#00f3ff" opacity="0.7"/>
+                    <rect x="70" y="100" width="20" height="40" fill="#0a0a0a"/>
+                    <rect x="110" y="100" width="20" height="40" fill="#0a0a0a"/>
+                    <rect x="80" y="60" width="40" height="20" fill="#00f3ff" opacity="0.9"/>
+                    <rect x="90" y="40" width="20" height="20" fill="#00f3ff" opacity="0.9"/>
+                    <polygon points="50,80 150,80 100,30" fill="#ff00ff" opacity="0.7"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ecology Section -->
+    <section id="ecology" class="ecology">
+        <h2>Екологія майбутнього</h2>
+        <div class="section-content">
+            <div class="section-text">
+                <p>Місто майбутнього буде повністю самозабезпечуваним у плані енергії завдяки відновлюваним джерелам.</p>
+                <p>Парки та зелені зони займатимуть не менше 40% території міста, створюючи здорове середовище для життя.</p>
+                <p>В Україні вже діє найпотужніша в Європі сонячна електростанція в Чорнобилі, що виробляє енергію для тисяч домогосподарств.</p>
+            </div>
+            <div class="section-image">
+                <!-- Placeholder for ecology image -->
+                <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="80" fill="#00f3ff" opacity="0.2" stroke="#00f3ff" stroke-width="2"/>
+                    <path d="M70,120 Q100,80 130,120" stroke="#00f3ff" stroke-width="3" fill="none"/>
+                    <circle cx="85" cy="100" r="8" fill="#00f3ff" opacity="0.7"/>
+                    <circle cx="115" cy="100" r="8" fill="#00f3ff" opacity="0.7"/>
+                    <path d="M80,140 Q100,160 120,140" stroke="#00f3ff" stroke-width="3" fill="none"/>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery">
+        <h2>Галерея майбутнього</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <!-- Placeholder for gallery image 1 -->
+                <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="200" fill="#0a0a0a"/>
+                    <circle cx="100" cy="80" r="30" fill="#00f3ff" opacity="0.7"/>
+                    <rect x="50" y="120" width="100" height="40" rx="5" fill="#ff00ff" opacity="0.7"/>
+                    <rect x="70" y="130" width="20" height="20" fill="#0a0a0a"/>
+                    <rect x="110" y="130" width="20" height="20" fill="#0a0a0a"/>
+                </svg>
+                <div class="gallery-caption">
+                    <p>Автономний транспорт</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- Placeholder for gallery image 2 -->
+                <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="200" fill="#0a0a0a"/>
+                    <rect x="40" y="60" width="120" height="100" fill="#00f3ff" opacity="0.7"/>
+                    <rect x="60" y="80" width="30" height="30" fill="#0a0a0a"/>
+                    <rect x="110" y="80" width="30" height="30" fill="#0a0a0a"/>
+                    <rect x="80" y="120" width="40" height="40" fill="#0a0a0a"/>
+                    <polygon points="40,60 160,60 100,30" fill="#ff00ff" opacity="0.7"/>
+                </svg>
+                <div class="gallery-caption">
+                    <p>Розумні будівлі</p>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <!-- Placeholder for gallery image 3 -->
+                <svg width="100%" height="100%" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="200" height="200" fill="#0a0a0a"/>
+                    <circle cx="100" cy="100" r="60" fill="#00f3ff" opacity="0.2" stroke="#00f3ff" stroke-width="2"/>
+                    <path d="M70,100 Q100,60 130,100 T190,100" stroke="#00f3ff" stroke-width="3" fill="none"/>
+                    <circle cx="60" cy="80" r="10" fill="#ff00ff" opacity="0.7"/>
+                    <circle cx="140" cy="120" r="10" fill="#ff00ff" opacity="0.7"/>
+                    <circle cx="100" cy="70" r="10" fill="#ff00ff" opacity="0.7"/>
+                </svg>
+                <div class="gallery-caption">
+                    <p>Екологічні технології</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Section -->
+    <section id="interactive" class="interactive">
+        <h2>Інтерактивна частина</h2>
+        
+        <div class="theme-selector">
+            <h3>Оберіть тему міста:</h3>
+            <div class="theme-buttons">
+                <button class="theme-btn active" data-theme="neon">Неон-Future</button>
+                <button class="theme-btn" data-theme="minimal">Мінімалізм</button>
+                <button class="theme-btn" data-theme="eco">Еко-Natural</button>
+            </div>
+        </div>
+        
+        <div class="quiz-container">
+            <h3>Опитування: Яке місто майбутнього ви бачите?</h3>
+            <div class="quiz-question">Яка, на вашу думку, найважливіша характеристика міста майбутнього?</div>
+            <div class="quiz-options">
+                <div class="quiz-option" data-value="tech">Високотехнологічність та автоматизація</div>
+                <div class="quiz-option" data-value="eco">Екологічна стійкість та зелений простір</div>
+                <div class="quiz-option" data-value="social">Соціальна інтеграція та комфорт для мешканців</div>
+                <div class="quiz-option" data-value="energy">Повна енергетична незалежність</div>
+            </div>
+            <button id="submit-quiz" class="cta-button">Отримати результат</button>
+            <div class="quiz-result" id="quiz-result"></div>
+        </div>
+    </section>
+
+    <!-- AI Usage Section -->
+    <section id="ai-usage" class="ai-usage">
+        <h2>Як я використовував ШІ</h2>
+        <div class="section-content">
+            <div class="section-text">
+                <h3>Мій промт для створення цього сайту:</h3>
+                <p>"Розроби концепцію веб-сайту про місто майбутнього у стилі неон-future з акцентом на транспорт, архітектуру та екологію. Структура має включати герой-секцію, навігацію, три змістові розділи, галерею зображень, інтерактивний елемент з JavaScript та футер. Використовуй темний фон з неоновими кольорами (#00f3ff та #ff00ff). Додай адаптивний дизайн, hover-ефекти та семантичну розмітку."</p>
+                
+                <h3>Як ШІ допоміг у створенні:</h3>
+                <p>1. Генерація базової HTML-структури з усіма необхідними секціями</p>
+                <p>2. Розробка CSS з неоновою тематикою, анімаціями та адаптивним дизайном</p>
+                <p>3. Створення JavaScript для інтерактивних елементів (зміна теми, опитування)</p>
+                <p>4. Допомога у формулюванні контенту для розділів про транспорт, архітектуру та екологію</p>
+                <p>5. Генерація SVG-графіки для ілюстрації концепцій майбутнього</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <h3>Місто майбутнього</h3>
+            <div class="footer-links">
+                <a href="#hero">Головна</a>
+                <a href="#transport">Транспорт</a>
+                <a href="#architecture">Архітектура</a>
+                <a href="#ecology">Екологія</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#interactive">Інтерактив</a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 Місто майбутнього. Всі права захищені.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to top button -->
+    <button class="scroll-to-top" id="scrollToTop">↑</button>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+        
+        menuToggle.addEventListener('click', function() {
+            navMenu.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function() {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Theme switcher
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        themeButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                themeButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const theme = this.getAttribute('data-theme');
+                changeTheme(theme);
+            });
+        });
+
+        function changeTheme(theme) {
+            const root = document.documentElement;
+            
+            switch(theme) {
+                case 'neon':
+                    root.style.setProperty('--primary-color', '#00f3ff');
+                    root.style.setProperty('--secondary-color', '#ff00ff');
+                    root.style.setProperty('--dark-bg', '#0a0a0a');
+                    document.body.style.background = 'var(--dark-bg)';
+                    break;
+                case 'minimal':
+                    root.style.setProperty('--primary-color', '#333333');
+                    root.style.setProperty('--secondary-color', '#666666');
+                    root.style.setProperty('--dark-bg', '#f5f5f5');
+                    document.body.style.background = 'var(--dark-bg)';
+                    document.body.style.color = '#333333';
+                    break;
+                case 'eco':
+                    root.style.setProperty('--primary-color', '#4CAF50');
+                    root.style.setProperty('--secondary-color', '#8BC34A');
+                    root.style.setProperty('--dark-bg', '#1B5E20');
+                    document.body.style.background = 'var(--dark-bg)';
+                    break;
+            }
+        }
+
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        let selectedOption = null;
+
+        quizOptions.forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove selected class from all options
+                quizOptions.forEach(opt => opt.classList.remove('selected'));
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                selectedOption = this.getAttribute('data-value');
+            });
+        });
+
+        document.getElementById('submit-quiz').addEventListener('click', function() {
+            const resultDiv = document.getElementById('quiz-result');
+            
+            if (!selectedOption) {
+                resultDiv.textContent = 'Будь ласка, оберіть варіант відповіді!';
+                resultDiv.style.display = 'block';
+                return;
+            }
+            
+            let resultText = '';
+            switch(selectedOption) {
+                case 'tech':
+                    resultText = 'Ви бачите майбутнє як високотехнологічне, де автоматизація полегшить життя людей. Ваше місто наповнене розумними системами, роботами та інноваційними технологіями.';
+                    break;
+                case 'eco':
+                    resultText = 'Для вас найважливіша екологічна стійкість. Ви бачите місто майбутнього зеленим, з чистим повітрям, парками та відновлюваними джерелами енергії.';
+                    break;
+                case 'social':
+                    resultText = 'Ви акцентуєте на соціальному аспекті. Ваше місто майбутнього - це простір для комфортного співіснування людей, з розвиненою інфраструктурою для спілкування та відпочинку.';
+                    break;
+                case 'energy':
+                    resultText = 'Енергетична незалежність - ваш пріоритет. Ви бачите місто, яке повністю забезпечує себе енергією завдяки сонцю, вітру та іншим відновлюваним джерелам.';
+                    break;
+            }
+            
+            resultDiv.textContent = resultText;
+            resultDiv.style.display = 'block';
+        });
+
+        // Scroll to top button
+        const scrollToTopBtn = document.getElementById('scrollToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) {
+                scrollToTopBtn.style.display = 'flex';
+            } else {
+                scrollToTopBtn.style.display = 'none';
+            }
+        });
+        
+        scrollToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
